@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>300 Founder War Mode</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #101010;
+      --panel-2: #151515;
+      --line: #232323;
+      --text: #f3f3f3;
+      --muted: #9a9a9a;
+      --danger: #c62828;
+      --danger-soft: rgba(198, 40, 40, 0.12);
+      --ok: #d8d8d8;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.03), transparent 32%),
+        linear-gradient(180deg, #070707 0%, #040404 100%);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .warning-card {
+      border-color: rgba(198, 40, 40, 0.45);
+      background: linear-gradient(180deg, rgba(198, 40, 40, 0.10), rgba(255,255,255,0.02));
+    }
+
+    .topbar {
+      padding-top: 6px;
+      padding-bottom: 2px;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: #d0d0d0;
+      font-size: 0.97rem;
+      line-height: 1.4;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: #d7d7d7;
+    }
+
+    .mission-title {
+      font-size: 1.35rem;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .mission-sub {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .big-percent {
+      margin-top: 14px;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #0b0b0b;
+      border: 1px solid #202020;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f0f0f0 0%, #9d9d9d 65%, var(--danger) 100%);
+      transition: width 0.25s ease;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .section-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .person-card {
+      display: grid;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    }
+
+    .person-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .person-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .target {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 5px;
+    }
+
+    .status-badge {
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      white-space: nowrap;
+    }
+
+    .status-behind {
+      color: #ffb4b4;
+      border-color: rgba(198, 40, 40, 0.5);
+      background: var(--danger-soft);
+    }
+
+    .status-pace {
+      color: #efefef;
+    }
+
+    .status-complete {
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.25);
+      background: #1b1b1b;
+    }
+
+    .count-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .count-input {
+      flex: 1;
+      min-width: 0;
+      background: #0b0b0b;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      padding: 14px 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .count-input:focus {
+      border-color: #5d5d5d;
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .ghost-btn:hover,
+    .ghost-btn:focus-visible,
+    .reset-btn:hover,
+    .reset-btn:focus-visible {
+      border-color: #505050;
+    }
+
+    .remaining {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .ritual-box {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 12px 10px;
+    }
+
+    .ritual-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .ritual-time {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .ritual-line {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: #dfdfdf;
+      line-height: 1.45;
+    }
+
+    .pressure-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+      color: #ededed;
+      font-size: 0.92rem;
+    }
+
+    .pressure-list div {
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    .pressure-list div::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--danger);
+      position: absolute;
+      left: 0;
+      top: 0.48rem;
+    }
+
+    .pace-message {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .pace-behind {
+      color: #ffb4b4;
+    }
+
+    .pace-track {
+      color: #ededed;
+    }
+
+    .pace-ahead {
+      color: #ffffff;
+    }
+
+    .summary-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.93rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .summary-label {
+      color: var(--muted);
+    }
+
+    .summary-value {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: right;
+    }
+
+    .final-status {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .final-incomplete {
+      border-color: rgba(198, 40, 40, 0.45);
+      background: var(--danger-soft);
+      color: #ffd0d0;
+    }
+
+    .footer-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .reset-btn {
+      width: 100%;
+      background: #0d0d0d;
+      padding: 14px;
+      font-size: 0.95rem;
+    }
+
+    .tiny {
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (min-width: 680px) {
+      .app {
+        max-width: 760px;
+        padding: 24px 18px 40px;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="stack">
+      <section class="topbar card">
+        <div class="eyebrow">Execution Dashboard</div>
+        <h1>300 Founder War Mode</h1>
+        <p class="subtitle">3 people. 100 founders each. Daily.</p>
+        <div class="header-meta">
+          <div class="meta-pill" id="currentDate">Date</div>
+          <div class="meta-pill" id="liveClock">00:00:00</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Mission</div>
+        <div class="mission-title">Today’s Mission: Contact 300 Founders</div>
+        <div class="mission-sub">Per Person: 100 Founders</div>
+        <div class="big-percent" id="teamPercent">0%</div>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="teamProgress"></div>
+          </div>
+          <div class="progress-row">
+            <span id="teamCountText">0 / 300 completed</span>
+            <span id="teamRemainingText">300 left</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="team-grid stack">
+          <article class="card person-card" data-person="0">
+            <div class="person-top">
+              <div>
+                <div class="person-name">Person 1</div>
+                <div class="target">Target: 100</div>
+              </div>
+              <div class="status-badge status-pace" data-status>On pace</div>
+            </div>
+
+            <div class="count-row">
+              <input class="count-input" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" data-input />
+            </div>
+
+            <div class="action-buttons">
+              <button class="ghost-btn" data-add="1">+1</button>
+              <button class="ghost-btn" data-add="5">+5</button>
+              <button class="ghost-btn" data-add="10">+10</button>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" data-progress></div>
+              </div>
+              <div class="progress-row">
+                <span data-counttext>0 / 100 done</span>
+                <span class="remaining" data-remaining>100 left</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card person-card" data-person="1">
+            <div class="person-top">
+              <div>
+                <div class="person-name">Person 2</div>
+                <div class="target">Target: 100</div>
+              </div>
+              <div class="status-badge status-pace" data-status>On pace</div>
+            </div>
+
+            <div class="count-row">
+              <input class="count-input" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" data-input />
+            </div>
+
+            <div class="action-buttons">
+              <button class="ghost-btn" data-add="1">+1</button>
+              <button class="ghost-btn" data-add="5">+5</button>
+              <button class="ghost-btn" data-add="10">+10</button>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" data-progress></div>
+              </div>
+              <div class="progress-row">
+                <span data-counttext>0 / 100 done</span>
+                <span class="remaining" data-remaining>100 left</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card person-card" data-person="2">
+            <div class="person-top">
+              <div>
+                <div class="person-name">Person 3</div>
+                <div class="target">Target: 100</div>
+              </div>
+              <div class="status-badge status-pace" data-status>On pace</div>
+            </div>
+
+            <div class="count-row">
+              <input class="count-input" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" data-input />
+            </div>
+
+            <div class="action-buttons">
+              <button class="ghost-btn" data-add="1">+1</button>
+              <button class="ghost-btn" data-add="5">+5</button>
+              <button class="ghost-btn" data-add="10">+10</button>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" data-progress></div>
+              </div>
+              <div class="progress-row">
+                <span data-counttext>0 / 100 done</span>
+                <span class="remaining" data-remaining>100 left</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Ritual</div>
+        <div class="ritual-grid">
+          <div class="ritual-box">
+            <div class="ritual-label">Start</div>
+            <div class="ritual-time">4:00 AM</div>
+          </div>
+          <div class="ritual-box">
+            <div class="ritual-label">Pressure</div>
+            <div class="ritual-time">3:00 PM</div>
+          </div>
+          <div class="ritual-box">
+            <div class="ritual-label">End</div>
+            <div class="ritual-time">7:00 PM</div>
+          </div>
+        </div>
+        <p class="ritual-line">Same mission. Every day. Any place. No excuses.</p>
+      </section>
+
+      <section class="card warning-card">
+        <div class="section-title">Pressure</div>
+        <div class="mission-title" style="font-size:1.15rem;">No comfort before completion.</div>
+        <div class="pressure-list">
+          <div>Finish before 3 PM.</div>
+          <div>No entertainment until the task is done.</div>
+          <div>No social media until the count is complete.</div>
+          <div>Earn relief through execution.</div>
+        </div>
+        <div class="pace-message pace-track" id="paceMessage">You are on track.</div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Summary</div>
+        <div class="summary-grid">
+          <div class="summary-row">
+            <span class="summary-label">Total founders contacted</span>
+            <span class="summary-value" id="summaryTotal">0</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Person 1 result</span>
+            <span class="summary-value" id="summaryP1">0 / 100</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Person 2 result</span>
+            <span class="summary-value" id="summaryP2">0 / 100</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Person 3 result</span>
+            <span class="summary-value" id="summaryP3">0 / 100</span>
+          </div>
+        </div>
+        <div class="final-status final-incomplete" id="finalStatus">Mission Incomplete</div>
+      </section>
+
+      <section class="footer-actions">
+        <button class="reset-btn" id="resetDay">Reset Day</button>
+        <div class="tiny">Stored locally on this device. Mission resets only when you confirm.</div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'founder-war-mode-dashboard-v1';
+    const TARGET_PER_PERSON = 100;
+    const TEAM_TARGET = 300;
+    const START_HOUR = 4;
+    const PRESSURE_HOUR = 15;
+    const END_HOUR = 19;
+
+    const state = {
+      counts: [0, 0, 0],
+      lastSavedDate: ''
+    };
+
+    const personCards = Array.from(document.querySelectorAll('[data-person]'));
+    const currentDateEl = document.getElementById('currentDate');
+    const liveClockEl = document.getElementById('liveClock');
+    const teamPercentEl = document.getElementById('teamPercent');
+    const teamProgressEl = document.getElementById('teamProgress');
+    const teamCountTextEl = document.getElementById('teamCountText');
+    const teamRemainingTextEl = document.getElementById('teamRemainingText');
+    const paceMessageEl = document.getElementById('paceMessage');
+    const summaryTotalEl = document.getElementById('summaryTotal');
+    const summaryP1El = document.getElementById('summaryP1');
+    const summaryP2El = document.getElementById('summaryP2');
+    const summaryP3El = document.getElementById('summaryP3');
+    const finalStatusEl = document.getElementById('finalStatus');
+    const resetButton = document.getElementById('resetDay');
+
+    function todayKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+
+      try {
+        const parsed = JSON.parse(raw);
+        const key = todayKey();
+
+        if (parsed.lastSavedDate === key && Array.isArray(parsed.counts) && parsed.counts.length === 3) {
+          state.counts = parsed.counts.map(v => clamp(Number(v) || 0, 0, TARGET_PER_PERSON));
+          state.lastSavedDate = parsed.lastSavedDate;
+        } else {
+          saveState();
+        }
+      } catch {
+        saveState();
+      }
+    }
+
+    function saveState() {
+      state.lastSavedDate = todayKey();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function formatTime(date) {
+      return date.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function getExpectedProgressFraction(now = new Date()) {
+      const minutesNow = now.getHours() * 60 + now.getMinutes();
+      const startMinutes = START_HOUR * 60;
+      const pressureMinutes = PRESSURE_HOUR * 60;
+      const endMinutes = END_HOUR * 60;
+
+      if (minutesNow <= startMinutes) return 0;
+      if (minutesNow >= endMinutes) return 1;
+
+      if (minutesNow <= pressureMinutes) {
+        return (minutesNow - startMinutes) / (pressureMinutes - startMinutes);
+      }
+
+      return (minutesNow - startMinutes) / (endMinutes - startMinutes);
+    }
+
+    function getTeamTotal() {
+      return state.counts.reduce((sum, value) => sum + value, 0);
+    }
+
+    function getStatusForCount(count, now = new Date()) {
+      if (count >= TARGET_PER_PERSON) return 'Mission complete';
+      const expected = TARGET_PER_PERSON * getExpectedProgressFraction(now);
+      if (count + 5 < expected) return 'Behind';
+      return 'On pace';
+    }
+
+    function applyStatusClass(element, text) {
+      element.className = 'status-badge';
+      if (text === 'Behind') element.classList.add('status-behind');
+      else if (text === 'Mission complete') element.classList.add('status-complete');
+      else element.classList.add('status-pace');
+      element.textContent = text;
+    }
+
+    function updatePersonCard(card, count, now) {
+      const input = card.querySelector('[data-input]');
+      const progress = card.querySelector('[data-progress]');
+      const countText = card.querySelector('[data-counttext]');
+      const remainingText = card.querySelector('[data-remaining]');
+      const status = card.querySelector('[data-status]');
+
+      const percent = clamp((count / TARGET_PER_PERSON) * 100, 0, 100);
+      const remaining = Math.max(TARGET_PER_PERSON - count, 0);
+      const statusText = getStatusForCount(count, now);
+
+      input.value = count;
+      progress.style.width = `${percent}%`;
+      countText.textContent = `${count} / ${TARGET_PER_PERSON} done`;
+      remainingText.textContent = `${remaining} left`;
+      applyStatusClass(status, statusText);
+    }
+
+    function updateTeam(now = new Date()) {
+      const total = getTeamTotal();
+      const remaining = Math.max(TEAM_TARGET - total, 0);
+      const percent = clamp((total / TEAM_TARGET) * 100, 0, 100);
+
+      teamPercentEl.textContent = `${Math.round(percent)}%`;
+      teamProgressEl.style.width = `${percent}%`;
+      teamCountTextEl.textContent = `${total} / ${TEAM_TARGET} completed`;
+      teamRemainingTextEl.textContent = `${remaining} left`;
+
+      summaryTotalEl.textContent = String(total);
+      summaryP1El.textContent = `${state.counts[0]} / 100`;
+      summaryP2El.textContent = `${state.counts[1]} / 100`;
+      summaryP3El.textContent = `${state.counts[2]} / 100`;
+
+      if (total >= TEAM_TARGET) {
+        finalStatusEl.textContent = 'Mission Complete';
+        finalStatusEl.classList.remove('final-incomplete');
+      } else {
+        finalStatusEl.textContent = 'Mission Incomplete';
+        finalStatusEl.classList.add('final-incomplete');
+      }
+
+      const expectedTotal = TEAM_TARGET * getExpectedProgressFraction(now);
+      let paceClass = 'pace-track';
+      let paceText = 'You are on track.';
+
+      if (total >= TEAM_TARGET) {
+        paceClass = 'pace-ahead';
+        paceText = 'Mission complete. Hold the standard.';
+      } else if (total + 15 < expectedTotal) {
+        paceClass = 'pace-behind';
+        paceText = 'You are behind pace.';
+      } else if (total > expectedTotal + 15) {
+        paceClass = 'pace-ahead';
+        paceText = 'You are ahead. Keep pushing.';
+      }
+
+      paceMessageEl.className = `pace-message ${paceClass}`;
+      paceMessageEl.textContent = paceText;
+    }
+
+    function render(now = new Date()) {
+      currentDateEl.textContent = formatDate(now);
+      liveClockEl.textContent = formatTime(now);
+
+      personCards.forEach((card, index) => updatePersonCard(card, state.counts[index], now));
+      updateTeam(now);
+    }
+
+    function setCount(index, value) {
+      state.counts[index] = clamp(value, 0, TARGET_PER_PERSON);
+      saveState();
+      render();
+    }
+
+    personCards.forEach((card, index) => {
+      const input = card.querySelector('[data-input]');
+      const buttons = Array.from(card.querySelectorAll('[data-add]'));
+
+      input.addEventListener('input', (event) => {
+        const next = parseInt(event.target.value, 10);
+        setCount(index, Number.isFinite(next) ? next : 0);
+      });
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const amount = Number(button.dataset.add || 0);
+          setCount(index, state.counts[index] + amount);
+        });
+      });
+    });
+
+    resetButton.addEventListener('click', () => {
+      const confirmed = window.confirm('Reset the full day and clear all counts?');
+      if (!confirmed) return;
+      state.counts = [0, 0, 0];
+      saveState();
+      render();
+    });
+
+    loadState();
+    render();
+    setInterval(() => render(new Date()), 1000);
+  </script>
+</body>
+</html>
